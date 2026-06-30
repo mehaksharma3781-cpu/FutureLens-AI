@@ -1,0 +1,6 @@
+{
+  "name": "FutureLens AI",
+  "description": "AI Decision Intelligence Platform for students and professionals. Predict multiple possible futures, create smart schedules, and generate recovery plans before deadlines are missed.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

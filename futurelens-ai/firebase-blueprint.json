@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with language preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "language": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "displayName", "language", "createdAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "User tasks with AI suggestions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "deadline": { "type": "string" },
+        "estimatedHours": { "type": "number" },
+        "priority": { "type": "string", "enum": ["High", "Medium", "Low"] },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "category": { "type": "string" },
+        "goal": { "type": "string" },
+        "status": { "type": "string", "enum": ["Todo", "In Progress", "Completed"] },
+        "progress": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "aiPriority": { "type": "string" },
+        "aiEstimatedHours": { "type": "number" },
+        "aiBestStartTime": { "type": "string" },
+        "aiIdealFocusSession": { "type": "string" }
+      },
+      "required": ["id", "userId", "title", "description", "deadline", "estimatedHours", "priority", "difficulty", "category", "status", "progress", "createdAt", "updatedAt"]
+    },
+    "Goal": {
+      "title": "Goal",
+      "description": "Long term user goals.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string" },
+        "targetDate": { "type": "string" },
+        "progress": { "type": "number" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "userId", "title", "type", "progress", "createdAt"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Daily compounding habits.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "frequency": { "type": "string" },
+        "streak": { "type": "number" },
+        "completedDays": { "type": "array" },
+        "completedToday": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "title", "frequency", "streak", "createdAt"]
+    },
+    "FuturePrediction": {
+      "title": "FuturePrediction",
+      "description": "AI-generated future timeline predictions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "question": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "scenarios": { "type": "object" }
+      },
+      "required": ["id", "userId", "question", "createdAt", "scenarios"]
+    },
+    "RecoveryPlan": {
+      "title": "RecoveryPlan",
+      "description": "Adaptive recovery plan generated when tasks are delayed.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "riskLevel": { "type": "string" },
+        "missedTasksCount": { "type": "number" },
+        "recoveryTimeline": { "type": "string" },
+        "recoveryStrategy": { "type": "string" },
+        "beforeSuccessProb": { "type": "number" },
+        "afterSuccessProb": { "type": "number" },
+        "emergencyPlan": { "type": "string" },
+        "actionChecklist": { "type": "array" }
+      },
+      "required": ["id", "userId", "createdAt", "riskLevel", "missedTasksCount", "recoveryTimeline", "recoveryStrategy", "beforeSuccessProb", "afterSuccessProb", "emergencyPlan", "actionChecklist"]
+    },
+    "AiMemory": {
+      "title": "AiMemory",
+      "description": "Autonomous memory tracking insights and common delay reasons.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "behaviorInsights": { "type": "array" },
+        "mostProductiveTime": { "type": "string" },
+        "repeatedMistakes": { "type": "array" },
+        "commonDelayReason": { "type": "string" },
+        "mostCompletedCategory": { "type": "string" },
+        "weeklyImprovement": { "type": "number" },
+        "monthlyImprovement": { "type": "number" },
+        "repeatedDelayReasons": { "type": "array" }
+      },
+      "required": ["id", "userId", "behaviorInsights", "mostProductiveTime", "repeatedMistakes", "commonDelayReason", "mostCompletedCategory", "weeklyImprovement", "monthlyImprovement", "repeatedDelayReasons"]
+    },
+    "ScheduleBlock": {
+      "title": "ScheduleBlock",
+      "description": "Hourly schedule blocks.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string", "enum": ["Focus", "Break", "Deadline", "Routine"] },
+        "associatedTaskId": { "type": "string" },
+        "priority": { "type": "string", "enum": ["High", "Medium", "Low"] },
+        "isConflict": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "date", "time", "title", "type", "priority", "isConflict"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles and settings."
+    },
+    "tasks/{taskId}": {
+      "schema": "Task",
+      "description": "User task items."
+    },
+    "goals/{goalId}": {
+      "schema": "Goal",
+      "description": "User goals."
+    },
+    "habits/{habitId}": {
+      "schema": "Habit",
+      "description": "User compounding habits."
+    },
+    "predictions/{predictionId}": {
+      "schema": "FuturePrediction",
+      "description": "Simulated future scenario predictions."
+    },
+    "recoveryPlans/{planId}": {
+      "schema": "RecoveryPlan",
+      "description": "Overdue recovery schedules and checklists."
+    },
+    "aiMemories/{memoryId}": {
+      "schema": "AiMemory",
+      "description": "Autonomous AI learning and cognitive logs."
+    },
+    "schedules/{scheduleId}": {
+      "schema": "ScheduleBlock",
+      "description": "Autonomous timeline blocks."
+    }
+  }
+}
